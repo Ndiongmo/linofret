@@ -29,17 +29,17 @@ class FooterMenu extends StatelessWidget {
         NavigationDestination(
           icon: Icon(Icons.inventory_2_outlined),
           selectedIcon: Icon(Icons.inventory_2, color: Colors.blue),
-          label: 'PeC',
+          label: 'Envoi Colis',
         ),
         NavigationDestination(
           icon: Icon(Icons.local_shipping_outlined),
           selectedIcon: Icon(Icons.local_shipping, color: Colors.blue),
-          label: 'Colis',
+          label: 'Suivi Colis',
         ),
         NavigationDestination(
           icon: Icon(Icons.people_outline),
           selectedIcon: Icon(Icons.people, color: Colors.blue),
-          label: 'Destinataires',
+          label: 'Contacts',
         ),
       ],
     );

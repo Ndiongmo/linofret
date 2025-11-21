@@ -157,6 +157,8 @@ class _PriseEnChargeDetailsPageState extends State<PriseEnChargeDetailsPage> {
                             MaterialPageRoute(
                               builder: (_) => ColisLiePage(
                                 bon2commandeId: bonData?["id"].toString() ?? "",
+                                bon2commandeNumprisecharge:
+                                    bonData?["numprisecharge"] ?? "",
                               ),
                             ),
                           );

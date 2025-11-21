@@ -56,10 +56,10 @@ class _RegisterPageState extends State<RegisterPage> {
           message = '✅ Inscription réussie. Connectez-vous.';
         });
         // optionally go back to login
-        Future.delayed(
-          const Duration(seconds: 1),
-          () => Navigator.of(context).pop(),
-        );
+        Future.delayed(const Duration(seconds: 1), () {
+          if (!mounted) return;
+          () => Navigator.of(context).pop();
+        });
       } else if (resp.statusCode == 401) {
         setState(() {
           Navigator.pushReplacementNamed(context, '/login');

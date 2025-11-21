@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 class TopMenu extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onProfile;
   final VoidCallback onLogout;
+  final VoidCallback onDestinataires;
   final String title;
 
   const TopMenu({
     super.key,
     required this.title,
     required this.onProfile,
+    required this.onDestinataires,
     required this.onLogout,
   });
 
@@ -18,7 +20,7 @@ class TopMenu extends StatelessWidget implements PreferredSizeWidget {
       elevation: 4,
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.green.shade50,
-      shadowColor: Colors.grey.withOpacity(0.2),
+      shadowColor: Colors.grey.withAlpha((0.2 * 255).round()),
       titleSpacing: 0,
       automaticallyImplyLeading: false,
 
@@ -56,6 +58,8 @@ class TopMenu extends StatelessWidget implements PreferredSizeWidget {
             onSelected: (value) {
               if (value == 'profile') {
                 onProfile();
+              } else if (value == 'destinataires') {
+                onDestinataires();
               } else if (value == 'logout') {
                 onLogout();
               }
@@ -68,6 +72,17 @@ class TopMenu extends StatelessWidget implements PreferredSizeWidget {
                     Icon(Icons.person_outline, color: Colors.green),
                     SizedBox(width: 8),
                     Text("Profil"),
+                  ],
+                ),
+              ),
+              const PopupMenuDivider(),
+              PopupMenuItem<String>(
+                value: 'destinataires',
+                child: Row(
+                  children: const [
+                    Icon(Icons.people, color: Colors.blue),
+                    SizedBox(width: 8),
+                    Text("Destinataires"),
                   ],
                 ),
               ),

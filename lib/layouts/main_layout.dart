@@ -8,6 +8,7 @@ class MainLayout extends StatelessWidget {
   final Widget child;
   final VoidCallback? onProfile;
   final VoidCallback? onLogout;
+  final VoidCallback? onDestinataires;
 
   final Function(int) onTabSelected;
 
@@ -18,6 +19,7 @@ class MainLayout extends StatelessWidget {
     required this.child,
     required this.onTabSelected,
     this.onProfile, // <-- paramètre optionnel ajouté
+    this.onDestinataires, // <-- paramètre optionnel ajouté
     this.onLogout, // <-- paramètre optionnel ajouté
   });
 
@@ -31,6 +33,15 @@ class MainLayout extends StatelessWidget {
             () {
               Navigator.pop(context);
               Navigator.pushNamed(context, '/profile'); // valeur par défaut
+            },
+        onDestinataires:
+            onDestinataires ??
+            () {
+              Navigator.pop(context);
+              Navigator.pushNamed(
+                context,
+                '/destinataires',
+              ); // valeur par défaut
             },
         onLogout:
             onLogout ??

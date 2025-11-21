@@ -138,10 +138,25 @@ class _ColisDetailsPageState extends State<ColisDetailsPage> {
                               height: 200,
                               fit: BoxFit.contain,
                               errorBuilder: (context, error, stackTrace) {
-                                print(
+                                /*print(
                                   'Failed to load image from URL: $imagePath',
                                 );
-                                print('Flutter Error: $error');
+                                print('Flutter Error: $error');*/
+                                //To avoid error_print
+                                // Add near the top of the file with the other imports:
+                                //import 'package:logging/logging.dart';
+
+                                // Add a logger instance (top-level):
+                                //final Logger _logger = Logger('ColisDetailsPage');
+
+                                // Optionally configure a simple listener once in your app (e.g. in main()):
+                                // Logger.root.level = Level.INFO;
+                                // Logger.root.onRecord.listen((rec) {
+                                //   // ignore: avoid_print
+                                //   print('${rec.level.name}: ${rec.time}: ${rec.loggerName}: ${rec.message}');
+                                //   if (rec.error != null) print('Error: ${rec.error}');
+                                //   if (rec.stackTrace != null) print('${rec.stackTrace}');
+                                // });
                                 return const Icon(
                                   Icons.broken_image,
                                   size: 100,

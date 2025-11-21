@@ -120,6 +120,7 @@ class _AddColisPageState extends State<AddColisPage> {
     _token = prefs.getString("jwt_token");
 
     if (_token == null) {
+      if (!mounted) return;
       Navigator.pushReplacementNamed(context, '/login');
       return;
     }
@@ -187,6 +188,7 @@ class _AddColisPageState extends State<AddColisPage> {
         });
         _clearForm();
         Future.delayed(const Duration(seconds: 3), () {
+          if (!mounted) return;
           Navigator.pop(context, true); // 🔁 retour avec refresh
         });
       } else if (response.statusCode == 401) {
@@ -233,7 +235,7 @@ class _AddColisPageState extends State<AddColisPage> {
             children: [
               // 🔹 Dropdown Prise en charge
               DropdownButtonFormField<String>(
-                value: selectedBon2CommandeId,
+                initialValue: selectedBon2CommandeId,
                 decoration: const InputDecoration(
                   labelText: "Prise en charge (Bon2Commande)",
                   border: OutlineInputBorder(),
@@ -258,7 +260,7 @@ class _AddColisPageState extends State<AddColisPage> {
 
               // 🔹 Dropdown Designation
               DropdownButtonFormField<String>(
-                value: selectedDesignation,
+                initialValue: selectedDesignation,
                 decoration: const InputDecoration(
                   labelText: "Désignation",
                   border: OutlineInputBorder(),

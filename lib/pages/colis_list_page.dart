@@ -54,6 +54,7 @@ class _ColisPageState extends State<ColisPage> {
       _token = prefs.getString("jwt_token");
 
       if (_token == null) {
+        if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/login');
         return;
       }
@@ -71,17 +72,19 @@ class _ColisPageState extends State<ColisPage> {
           data['Response'] != null &&
           data['Response']['Encodages'] != null) {
         final raw = data['Response']['Encodages'];
-        if (raw is List)
+        if (raw is List) {
           items = raw;
-        else if (raw is Map)
+        } else if (raw is Map) {
           items = [raw];
+        }
       } else if (resp.statusCode == 401) {
         setState(() {
           Navigator.pushReplacementNamed(context, '/login');
         });
         return;
-      } else
+      } else {
         items = [];
+      }
     } catch (e) {
       items = [];
     } finally {

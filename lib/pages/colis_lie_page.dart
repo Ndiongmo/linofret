@@ -9,7 +9,12 @@ import '../layouts/main_layout.dart';
 // -------------------- Colis Lié à la prise en charge PAGE --------
 class ColisLiePage extends StatefulWidget {
   final String bon2commandeId;
-  const ColisLiePage({super.key, required this.bon2commandeId});
+  final String bon2commandeNumprisecharge;
+  const ColisLiePage({
+    super.key,
+    required this.bon2commandeId,
+    required this.bon2commandeNumprisecharge,
+  });
 
   @override
   State<ColisLiePage> createState() => _ColisLiePageState();
@@ -68,7 +73,10 @@ class _ColisLiePageState extends State<ColisLiePage> {
           "Authorization": "Bearer $token",
           "Content-Type": "application/json",
         },
-        body: jsonEncode({"bon2commande_id": widget.bon2commandeId}),
+        body: jsonEncode({
+          "bon2commande_id": widget.bon2commandeId,
+          "numprisecharge": widget.bon2commandeNumprisecharge,
+        }),
       );
 
       if (response.statusCode == 200) {

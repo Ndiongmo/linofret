@@ -51,6 +51,7 @@ class _PriseEnChargeListPageState extends State<PriseEnChargeListPage> {
       _token = prefs.getString("jwt_token");
 
       if (_token == null) {
+        if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/login');
         return;
       }
@@ -85,7 +86,7 @@ class _PriseEnChargeListPageState extends State<PriseEnChargeListPage> {
 
   void _openAdd() {
     Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => AddPrisePage()))
+        .push(MaterialPageRoute(builder: (_) => AddPriseEnChargePage()))
         .then((_) => _fetchPrisesEnCharge());
   }
 
@@ -105,11 +106,11 @@ class _PriseEnChargeListPageState extends State<PriseEnChargeListPage> {
                 ElevatedButton.icon(
                   onPressed: _openAdd,
                   icon: const Icon(Icons.add),
-                  label: const Text('Ajouter prise en charge'),
+                  label: const Text('Nouvel Envoi'),
                 ),
                 const SizedBox(width: 12),
                 const Text(
-                  'Liste PEC',
+                  'Liste Envois',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],

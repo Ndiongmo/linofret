@@ -54,6 +54,7 @@ class _ProfilePageState extends State<ProfilePage> {
       _token = prefs.getString("jwt_token");
 
       if (_token == null) {
+        if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/login');
         return;
       }

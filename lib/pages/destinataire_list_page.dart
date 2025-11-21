@@ -49,6 +49,7 @@ class _DestinatairesPageState extends State<DestinatairesPage> {
     _token = prefs.getString("jwt_token");
 
     if (_token == null) {
+      if (!mounted) return;
       Navigator.pushReplacementNamed(context, '/login');
       return;
     }
@@ -71,17 +72,19 @@ class _DestinatairesPageState extends State<DestinatairesPage> {
           data['Response'] != null &&
           data['Response']['Destinataires'] != null) {
         final d = data['Response']['Destinataires'];
-        if (d is List)
+        if (d is List) {
           list = d;
-        else if (d is Map)
+        } else if (d is Map) {
           list = [d];
+        }
       } else if (resp.statusCode == 401) {
         setState(() {
           Navigator.pushReplacementNamed(context, '/login');
         });
         return;
-      } else
+      } else {
         list = [];
+      }
     } catch (e) {
       list = [];
     } finally {

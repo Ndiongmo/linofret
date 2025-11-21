@@ -50,6 +50,7 @@ class _AddDestinatairePageState extends State<AddDestinatairePage> {
       _token = prefs.getString("jwt_token");
 
       if (_token == null) {
+        if (!mounted) return;
         Navigator.pushReplacementNamed(context, '/login');
         return;
       }
@@ -70,10 +71,10 @@ class _AddDestinatairePageState extends State<AddDestinatairePage> {
         setState(() {
           message = '✅ Destinataire ajouté';
         });
-        Future.delayed(
-          const Duration(milliseconds: 800),
-          () => Navigator.of(context).pop(),
-        );
+        Future.delayed(const Duration(milliseconds: 800), () {
+          if (!mounted) return;
+          Navigator.of(context).pop();
+        });
       } else if (resp.statusCode == 401) {
         setState(() {
           Navigator.pushReplacementNamed(context, '/login');
