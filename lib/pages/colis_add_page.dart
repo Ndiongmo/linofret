@@ -27,31 +27,13 @@ class _AddColisPageState extends State<AddColisPage> {
   bool isLoading = false;
   String message = "";
 
-  int _currentIndex = 2;
-
-  void _navigateTo(int index) {
-    setState(() => _currentIndex = index);
-    switch (index) {
-      case 0:
-        Navigator.pushNamed(context, '/home');
-        break;
-      case 1:
-        Navigator.pushNamed(context, '/pec');
-        break;
-      case 2:
-        Navigator.pushNamed(context, '/colis');
-        break;
-      case 3:
-        Navigator.pushNamed(context, '/destinataires');
-        break;
-    }
-  }
-
   // Données API
   List<Map<String, dynamic>> bon2Commandes = [];
 
   // Fichiers uploadés
   List<PlatformFile> selectedFiles = [];
+
+  final int _currentIndex = 2; // Index pour le menu footer
 
   @override
   void initState() {
@@ -224,15 +206,22 @@ class _AddColisPageState extends State<AddColisPage> {
   @override
   Widget build(BuildContext context) {
     return MainLayout(
-      title: "Ajouter un Colis",
+      title: "",
       currentIndex: _currentIndex,
-      onTabSelected: _navigateTo,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
           child: Column(
             children: [
+              Text(
+                'Ajoutez un nouveau coli à votre demande de prise en charge!',
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                  color: Theme.of(context).primaryColor,
+                ),
+              ),
               // 🔹 Dropdown Prise en charge
               DropdownButtonFormField<String>(
                 initialValue: selectedBon2CommandeId,

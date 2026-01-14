@@ -24,26 +24,7 @@ class _ColisLiePageState extends State<ColisLiePage> {
   bool isLoading = true;
   List<dynamic> colisList = [];
   String message = "";
-
-  int _currentIndex = 1;
-
-  void _navigateTo(int index) {
-    setState(() => _currentIndex = index);
-    switch (index) {
-      case 0:
-        Navigator.pushNamed(context, '/home');
-        break;
-      case 1:
-        Navigator.pushNamed(context, '/pec');
-        break;
-      case 2:
-        Navigator.pushNamed(context, '/colis');
-        break;
-      case 3:
-        Navigator.pushNamed(context, '/destinataires');
-        break;
-    }
-  }
+  final int _currentIndex = 1; // Index pour le menu footer
 
   @override
   void initState() {
@@ -108,63 +89,74 @@ class _ColisLiePageState extends State<ColisLiePage> {
   @override
   Widget build(BuildContext context) {
     return MainLayout(
-      title: "Colis Liés",
+      title: "",
       currentIndex: _currentIndex,
-      onTabSelected: _navigateTo,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(12),
         physics: const AlwaysScrollableScrollPhysics(),
-        child: isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : colisList.isEmpty
-            ? Center(
-                child: Text(
-                  message.isNotEmpty
-                      ? message
-                      : "Aucun colis lié à cette prise en charge.",
-                  style: const TextStyle(color: Colors.black54),
-                ),
-              )
-            : ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: colisList.length,
-                itemBuilder: (context, index) {
-                  final colis = colisList[index];
-                  return Card(
-                    elevation: 3,
-                    margin: const EdgeInsets.symmetric(vertical: 8),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+        child: Column(
+          children: [
+            Text(
+              'Colis liés à cette prise en charge :',
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+                fontSize: 13,
+                color: Theme.of(context).primaryColor,
+              ),
+            ),
+            isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : colisList.isEmpty
+                ? Center(
+                    child: Text(
+                      message.isNotEmpty
+                          ? message
+                          : "Aucun colis lié à cette prise en charge.",
+                      style: const TextStyle(color: Colors.black54),
                     ),
-                    child: ListTile(
-                      leading: CircleAvatar(
-                        backgroundColor: Colors.blue.shade100,
-                        child: const Icon(
-                          Icons.local_shipping,
-                          color: Colors.blue,
+                  )
+                : ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: colisList.length,
+                    itemBuilder: (context, index) {
+                      final colis = colisList[index];
+                      return Card(
+                        elevation: 3,
+                        margin: const EdgeInsets.symmetric(vertical: 8),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                      ),
-                      title: Text(
-                        "${colis["designation"] ?? "Colis"} - ${colis["poids"] ?? "?"} kg",
-                      ),
-                      subtitle: Text(colis["descriptif"] ?? ""),
-                      trailing: const Icon(Icons.arrow_forward_ios),
-                      onTap: () {
-                        // 👇 Navigation locale vers la page de détail colis
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => ColisDetailsPage(
-                              encodageId: colis["id"].toString(),
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: Colors.blue.shade100,
+                            child: const Icon(
+                              Icons.local_shipping,
+                              color: Colors.blue,
                             ),
                           ),
-                        );
-                      },
-                    ),
-                  );
-                },
-              ),
+                          title: Text(
+                            "${colis["designation"] ?? "Colis"} - ${colis["poids"] ?? "?"} kg",
+                          ),
+                          subtitle: Text(colis["descriptif"] ?? ""),
+                          trailing: const Icon(Icons.arrow_forward_ios),
+                          onTap: () {
+                            // 👇 Navigation locale vers la page de détail colis
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ColisDetailsPage(
+                                  encodageId: colis["id"].toString(),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  ),
+          ],
+        ),
       ),
     );
   }

@@ -53,10 +53,11 @@ class _RegisterPageState extends State<RegisterPage> {
       final data = json.decode(resp.body);
       if (resp.statusCode == 200 && data["Response"]["Status"] == "Success") {
         setState(() {
-          message = '✅ Inscription réussie. Connectez-vous.';
+          message =
+              '✅ Inscription réussie. Un email d\'activation a été envoyé a votre adresse mail fournie !';
         });
         // optionally go back to login
-        Future.delayed(const Duration(seconds: 1), () {
+        Future.delayed(const Duration(seconds: 30), () {
           if (!mounted) return;
           () => Navigator.of(context).pop();
         });

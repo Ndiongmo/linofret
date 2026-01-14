@@ -31,6 +31,7 @@ class _AddDestinatairePageState extends State<AddDestinatairePage> {
   String message = '';
   bool loading = false;
   String? _token;
+  final int _currentIndex = 1; // Index pour le menu footer
 
   Future<void> submit() async {
     // required fields check
@@ -149,36 +150,24 @@ class _AddDestinatairePageState extends State<AddDestinatairePage> {
     }
   }
 
-  int _currentIndex = 3;
-
-  void _navigateTo(int index) {
-    setState(() => _currentIndex = index);
-    switch (index) {
-      case 0:
-        Navigator.pushNamed(context, '/home');
-        break;
-      case 1:
-        Navigator.pushNamed(context, '/pec');
-        break;
-      case 2:
-        Navigator.pushNamed(context, '/colis');
-        break;
-      case 3:
-        Navigator.pushNamed(context, '/destinataires');
-        break;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return MainLayout(
-      title: "Ajout",
+      title: "",
       currentIndex: _currentIndex,
-      onTabSelected: _navigateTo,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(12),
         child: Column(
           children: [
+            Text(
+              'Renseignez un nouveau destinataire!',
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+                fontSize: 13,
+                color: Theme.of(context).primaryColor,
+              ),
+            ),
+            const SizedBox(height: 8),
             _field('nom', 'Nom'),
             _field('prenom', 'Prénom'),
             _field('adresse1', 'Adresse1'),

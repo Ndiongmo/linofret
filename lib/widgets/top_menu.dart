@@ -1,18 +1,13 @@
 import 'package:flutter/material.dart';
 
 class TopMenu extends StatelessWidget implements PreferredSizeWidget {
-  final VoidCallback onProfile;
-  final VoidCallback onLogout;
-  final VoidCallback onDestinataires;
   final String title;
 
-  const TopMenu({
-    super.key,
-    required this.title,
-    required this.onProfile,
-    required this.onDestinataires,
-    required this.onLogout,
-  });
+  const TopMenu({super.key, required this.title});
+
+  void _navigateTo(BuildContext context, String route) {
+    Navigator.pushNamed(context, route);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,17 +22,13 @@ class TopMenu extends StatelessWidget implements PreferredSizeWidget {
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // 🟢 Logo Linofret App
           Row(
             children: [
               const SizedBox(width: 12),
-              Image.asset(
-                'assets/logo.png', // 🔁 Ton logo (à placer dans assets)
-                height: 36,
-              ),
+              Image.asset('assets/logo.png', height: 36),
               const SizedBox(width: 8),
               Text(
-                "Linofret", // 🔁 Le nom de ton application
+                "Linofret",
                 style: TextStyle(
                   color: Colors.blue.shade700,
                   fontWeight: FontWeight.w700,
@@ -56,13 +47,9 @@ class TopMenu extends StatelessWidget implements PreferredSizeWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             onSelected: (value) {
-              if (value == 'profile') {
-                onProfile();
-              } else if (value == 'destinataires') {
-                onDestinataires();
-              } else if (value == 'logout') {
-                onLogout();
-              }
+              // 💡 GESTION DIRECTE DE LA NAVIGATION VIA LES ROUTES
+              // On utilise le contexte pour naviguer vers la route correspondant à la 'value'
+              _navigateTo(context, '/$value');
             },
             itemBuilder: (context) => [
               PopupMenuItem<String>(

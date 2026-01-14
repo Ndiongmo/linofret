@@ -17,26 +17,7 @@ class _ProfilePageState extends State<ProfilePage> {
   bool loading = true;
   String message = "";
   String? _token;
-
-  int _currentIndex = 0;
-
-  void _navigateTo(int index) {
-    setState(() => _currentIndex = index);
-    switch (index) {
-      case 0:
-        Navigator.pushNamed(context, '/home');
-        break;
-      case 1:
-        Navigator.pushNamed(context, '/pec');
-        break;
-      case 2:
-        Navigator.pushNamed(context, '/colis');
-        break;
-      case 3:
-        Navigator.pushNamed(context, '/destinataires');
-        break;
-    }
-  }
+  final int _currentIndex = 0; // Index pour le menu footer
 
   @override
   void initState() {
@@ -101,7 +82,7 @@ class _ProfilePageState extends State<ProfilePage> {
     return MainLayout(
       title: "Profil",
       currentIndex: _currentIndex,
-      onTabSelected: _navigateTo,
+      /*onTabSelected: _navigateTo,*/
       child: loading
           ? const Center(child: CircularProgressIndicator())
           : Padding(

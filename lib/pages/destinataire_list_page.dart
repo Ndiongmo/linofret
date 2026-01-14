@@ -17,26 +17,7 @@ class _DestinatairesPageState extends State<DestinatairesPage> {
   List<dynamic> list = [];
   bool loading = true;
   String? _token;
-
-  int _currentIndex = 3;
-
-  void _navigateTo(int index) {
-    setState(() => _currentIndex = index);
-    switch (index) {
-      case 0:
-        Navigator.pushNamed(context, '/home');
-        break;
-      case 1:
-        Navigator.pushNamed(context, '/pec');
-        break;
-      case 2:
-        Navigator.pushNamed(context, '/colis');
-        break;
-      case 3:
-        Navigator.pushNamed(context, '/destinataires');
-        break;
-    }
-  }
+  final int _currentIndex = 1; // Index pour le menu footer
 
   @override
   void initState() {
@@ -105,8 +86,6 @@ class _DestinatairesPageState extends State<DestinatairesPage> {
     return MainLayout(
       title: "",
       currentIndex: _currentIndex,
-      onTabSelected: _navigateTo,
-      //onRefresh: _load,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(12),

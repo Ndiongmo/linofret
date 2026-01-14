@@ -21,25 +21,7 @@ class _ColisDetailsPageState extends State<ColisDetailsPage> {
   String? imagePath;
   String message = "";
 
-  int _currentIndex = 2;
-
-  void _navigateTo(int index) {
-    setState(() => _currentIndex = index);
-    switch (index) {
-      case 0:
-        Navigator.pushNamed(context, '/home');
-        break;
-      case 1:
-        Navigator.pushNamed(context, '/pec');
-        break;
-      case 2:
-        Navigator.pushNamed(context, '/colis');
-        break;
-      case 3:
-        Navigator.pushNamed(context, '/destinataires');
-        break;
-    }
-  }
+  final int _currentIndex = 2; // Index pour le menu footer
 
   @override
   void initState() {
@@ -105,9 +87,8 @@ class _ColisDetailsPageState extends State<ColisDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return MainLayout(
-      title: "Détail Coli",
+      title: "",
       currentIndex: _currentIndex,
-      onTabSelected: _navigateTo,
       child: isLoading
           ? const Center(child: CircularProgressIndicator())
           : encodageData == null
@@ -129,6 +110,16 @@ class _ColisDetailsPageState extends State<ColisDetailsPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Text(
+                        'Détail Coli',
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                              color: Theme.of(context).primaryColor,
+                            ),
+                      ),
+                      const SizedBox(height: 16),
                       if (imagePath != null)
                         Center(
                           child: ClipRRect(
@@ -138,25 +129,6 @@ class _ColisDetailsPageState extends State<ColisDetailsPage> {
                               height: 200,
                               fit: BoxFit.contain,
                               errorBuilder: (context, error, stackTrace) {
-                                /*print(
-                                  'Failed to load image from URL: $imagePath',
-                                );
-                                print('Flutter Error: $error');*/
-                                //To avoid error_print
-                                // Add near the top of the file with the other imports:
-                                //import 'package:logging/logging.dart';
-
-                                // Add a logger instance (top-level):
-                                //final Logger _logger = Logger('ColisDetailsPage');
-
-                                // Optionally configure a simple listener once in your app (e.g. in main()):
-                                // Logger.root.level = Level.INFO;
-                                // Logger.root.onRecord.listen((rec) {
-                                //   // ignore: avoid_print
-                                //   print('${rec.level.name}: ${rec.time}: ${rec.loggerName}: ${rec.message}');
-                                //   if (rec.error != null) print('Error: ${rec.error}');
-                                //   if (rec.stackTrace != null) print('${rec.stackTrace}');
-                                // });
                                 return const Icon(
                                   Icons.broken_image,
                                   size: 100,

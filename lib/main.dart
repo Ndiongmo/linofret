@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import '/pages/login_page.dart';
 import '/pages/profile_page.dart';
 import 'pages/pec_list_page.dart';
+import 'pages/pec_add_page.dart';
+import 'pages/pec_detail_page.dart';
+import 'pages/colis_add_page.dart';
 import 'pages/colis_list_page.dart';
 import 'pages/register_page.dart';
 import 'pages/destinataire_list_page.dart';
@@ -49,11 +52,51 @@ class MyApp extends StatelessWidget {
         '/login': (context) => const LoginPage(),
         '/register': (context) => const RegisterPage(),
         '/home': (context) => const HomePage(),
-        '/pec': (context) => const PriseEnChargeListPage(),
-        '/colis': (context) => ColisPage(),
-        '/destinataires': (context) => DestinatairesPage(),
-        '/profile': (context) => ProfilePage(),
+        '/prise_en_charges': (context) => const PriseEnChargeListPage(),
+        '/prise_en_charges/demander': (context) => const AddPriseEnChargePage(),
+        '/colis': (context) => const ColisPage(),
+        '/colis/ajouter': (context) => const AddColisPage(),
+        '/destinataires': (context) => const DestinatairesPage(),
+        '/profile': (context) => const ProfilePage(),
         '/logout': (context) => const LogoutPage(),
+      },
+      // 💡 2. Dynamic Route Handler (for routes requiring parameters)
+      onGenerateRoute: (settings) {
+        // settings.name is the route path (e.g., '/detail')
+        // settings.arguments is the object passed during navigation
+
+        // Define the route path and the type check for the argument
+        if (settings.name?.startsWith('/prise_en_charges/detail/') == true) {
+          // Extract the item ID from the path (e.g., '/detail/123' -> '123')
+          final pathSegments = settings.name!.split('/');
+          final bon2commandeId = pathSegments.last; // Get the last segment
+
+          if (bon2commandeId.isNotEmpty) {
+            // 💡 Construct the widget and pass the parameter
+            return MaterialPageRoute(
+              builder: (context) =>
+                  PriseEnChargeDetailsPage(bon2commandeId: bon2commandeId),
+              settings: settings, // Preserve settings
+            );
+          }
+        }
+
+        // Handle routes where arguments are passed directly as an object (less common)
+        if (settings.name == '/prise_en_charges/detail/') {
+          // Assume the argument is passed as an object (e.g., a Map or String)
+          final args = settings.arguments as String?;
+
+          if (args != null) {
+            return MaterialPageRoute(
+              builder: (context) =>
+                  PriseEnChargeDetailsPage(bon2commandeId: args),
+              settings: settings,
+            );
+          }
+        }
+
+        // Return null if the route is not found (will fall back to routes or show an error)
+        return null;
       },
       // 🔑 Première page affichée au lancement
       initialRoute: '/login',

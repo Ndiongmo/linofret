@@ -3,9 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../layouts/main_layout.dart';
-import 'pec_detail_page.dart';
 import '../config/app_config.dart';
-import 'pec_add_page.dart';
 
 class PriseEnChargeListPage extends StatefulWidget {
   const PriseEnChargeListPage({super.key});
@@ -18,26 +16,7 @@ class _PriseEnChargeListPageState extends State<PriseEnChargeListPage> {
   List<dynamic> _pecList = [];
   bool _loading = true;
   String? _token;
-
-  int _currentIndex = 1;
-
-  void _navigateTo(int index) {
-    setState(() => _currentIndex = index);
-    switch (index) {
-      case 0:
-        Navigator.pushNamed(context, '/home');
-        break;
-      case 1:
-        Navigator.pushNamed(context, '/pec');
-        break;
-      case 2:
-        Navigator.pushNamed(context, '/colis');
-        break;
-      case 3:
-        Navigator.pushNamed(context, '/destinataires');
-        break;
-    }
-  }
+  final int _currentIndex = 1; // Index pour le menu footer
 
   @override
   void initState() {
@@ -84,18 +63,11 @@ class _PriseEnChargeListPageState extends State<PriseEnChargeListPage> {
     }
   }
 
-  void _openAdd() {
-    Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => AddPriseEnChargePage()))
-        .then((_) => _fetchPrisesEnCharge());
-  }
-
   @override
   Widget build(BuildContext context) {
     return MainLayout(
       title: "",
       currentIndex: _currentIndex,
-      onTabSelected: _navigateTo,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(12),
@@ -104,7 +76,9 @@ class _PriseEnChargeListPageState extends State<PriseEnChargeListPage> {
             Row(
               children: [
                 ElevatedButton.icon(
-                  onPressed: _openAdd,
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/prise_en_charges/demander');
+                  },
                   icon: const Icon(Icons.add),
                   label: const Text('Nouvel Envoi'),
                 ),
@@ -160,6 +134,11 @@ class _PriseEnChargeListPageState extends State<PriseEnChargeListPage> {
                       ),
                       trailing: const Icon(Icons.arrow_forward_ios),
                       onTap: () {
+                        Navigator.pushNamed(
+                          context,
+                          '/prise_en_charges/detail/$id',
+                        );
+                      } /*() {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -168,7 +147,7 @@ class _PriseEnChargeListPageState extends State<PriseEnChargeListPage> {
                             ),
                           ),
                         );
-                      },
+                      },*/,
                     ),
                   );
                 },

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:http/http.dart' as http;
@@ -26,27 +27,9 @@ class _AddPriseEnChargePageState extends State<AddPriseEnChargePage> {
   int selectedDestinataireId = 0;
   bool isSubmitting = false;
 
-  int _currentIndex = 1;
   String? remiseSelection = "magasin";
   String? remiseLivraison = "magasin";
-
-  void _navigateTo(int index) {
-    setState(() => _currentIndex = index);
-    switch (index) {
-      case 0:
-        Navigator.pushNamed(context, '/home');
-        break;
-      case 1:
-        Navigator.pushNamed(context, '/pec');
-        break;
-      case 2:
-        Navigator.pushNamed(context, '/colis');
-        break;
-      case 3:
-        Navigator.pushNamed(context, '/destinataires');
-        break;
-    }
-  }
+  final int _currentIndex = 1; // Index pour le menu footer
 
   @override
   void initState() {
@@ -170,15 +153,24 @@ class _AddPriseEnChargePageState extends State<AddPriseEnChargePage> {
   @override
   Widget build(BuildContext context) {
     return MainLayout(
-      title: "Envoi Colis",
+      title: "",
       currentIndex: _currentIndex,
-      onTabSelected: _navigateTo,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
           child: Column(
             children: [
+              Text(
+                'Faites votre demande de prise en charge !',
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  color: Theme.of(context).primaryColor,
+                ),
+              ),
+              const SizedBox(height: 16),
+
               /// ---- TypeAheadField version ----
               TypeAheadField<Map<String, dynamic>>(
                 controller: destinataireController,
@@ -224,6 +216,9 @@ class _AddPriseEnChargePageState extends State<AddPriseEnChargePage> {
                         destinataireController.text,
                       );
 
+                      // Guard against using BuildContext after an async gap
+                      if (!mounted) return;
+
                       if (id != null) {
                         setState(() {
                           selectedDestinataireId = id;
@@ -244,6 +239,9 @@ class _AddPriseEnChargePageState extends State<AddPriseEnChargePage> {
               TextFormField(
                 controller: qteColiController,
                 keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly, // Allows only digits
+                ],
                 decoration: const InputDecoration(
                   labelText: "Nbre de colis",
                   border: OutlineInputBorder(),
@@ -254,14 +252,14 @@ class _AddPriseEnChargePageState extends State<AddPriseEnChargePage> {
               ),
               const SizedBox(height: 16),
               // -------------------------------
-              // SECTION : Remise du paquet
+              // SECTION : Enlèvement des colis
               // -------------------------------
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   //const SizedBox(height: 20),
                   const Text(
-                    "Où souhaitez-vous nous remettre vos colis 🚚 ?",
+                    "Où souhaitez-vous faire enlèver vos colis 🚚 ?",
                     style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 16),
@@ -272,7 +270,7 @@ class _AddPriseEnChargePageState extends State<AddPriseEnChargePage> {
                   DropdownButtonFormField<String>(
                     initialValue: remiseSelection,
                     decoration: InputDecoration(
-                      labelText: "Mode de remise",
+                      labelText: "Lieu d'enlèvement",
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(6),
                       ),
@@ -332,7 +330,7 @@ class _AddPriseEnChargePageState extends State<AddPriseEnChargePage> {
                 children: [
                   //const SizedBox(height: 30),
                   const Text(
-                    "Où souhaitez-vous recevoir votre colis 📦 ?",
+                    "Où souhaitez-vous faire livrer vos colis 📦 ?",
                     style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 16),
@@ -469,7 +467,7 @@ class _AddPriseEnChargePageState extends State<AddPriseEnChargePage> {
                         TextFormField(
                           controller: adresseController,
                           decoration: const InputDecoration(
-                            labelText: "Adresse 1",
+                            labelText: "Adresse",
                           ),
                         ),
                         TextFormField(
@@ -529,6 +527,9 @@ class _AddPriseEnChargePageState extends State<AddPriseEnChargePage> {
                               "ville": villeController.text,
                             },
                           );
+
+                          // Guard against using BuildContext after an async gap
+                          if (!mounted) return;
 
                           if (response.statusCode == 200) {
                             final data = jsonDecode(response.body);
